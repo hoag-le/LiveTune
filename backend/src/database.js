@@ -3,7 +3,7 @@ import { dirname } from 'node:path';
 import { songs } from './catalog.js';
 
 // The same queries run on a fresh SQLite file or a dedicated MySQL database.
-async function connect({ mysqlUrl, mysqlPublicKey, filename = 'data/livetune.db' }) {
+async function connect({ mysqlUrl, mysqlPublicKey, filename = '../data/livetune.db' }) {
   if (mysqlUrl) {
     const mysql = await import('mysql2/promise');
     const pool = mysql.createPool({

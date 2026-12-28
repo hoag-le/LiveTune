@@ -6,6 +6,7 @@ import { InputError } from './catalog.js';
 
 export async function createApp(store) {
   const app = express();
+  app.use('/audio', express.static('public/audio'));
   const http = createServer(app);
   const io = new Server(http, {
     allowRequest(req, done) {

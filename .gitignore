@@ -6,3 +6,4 @@ dist/
 /tasks/
 /data/
 *.log
+backend/data/

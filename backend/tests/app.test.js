@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { io } from 'socket.io-client';
-import { openStore } from '../server/database.js';
-import { createApp } from '../server/app.js';
+import { openStore } from '../src/database.js';
+import { createApp } from '../src/app.js';
 
 const event = { source: 'YouTube', viewer: 'An', comment: '!p gió biển', eventId: '1' };
 

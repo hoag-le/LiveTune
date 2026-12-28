@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseRequest, songs } from '../server/catalog.js';
-import { openStore } from '../server/database.js';
+import { parseRequest, songs } from '../src/catalog.js';
+import { openStore } from '../src/database.js';
 import { statSync } from 'node:fs';
 
 const event = { source: 'TikTok', eventId: 'evt1', viewer: 'Hà', comment: '!p mua dau mua' };
@@ -9,7 +9,7 @@ const event = { source: 'TikTok', eventId: 'evt1', viewer: 'Hà', comment: '!p m
 test('five playable samples and Vietnamese command matching', () => {
   assert.equal(songs.length, 5);
   for (const song of songs) {
-    assert.ok(statSync('web/public/audio/' + song.id + '.mp3').size > 1000);
+    assert.ok(statSync('public/audio/' + song.id + '.mp3').size > 1000);
     assert.equal(parseRequest({ ...event, comment: '!p ' + song.title }).songId, song.id);
   }
   assert.equal(parseRequest(event).songId, 'mua-dau-mua');
