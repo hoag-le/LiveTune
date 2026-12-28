@@ -23,10 +23,11 @@ if (dev) {
   const { createServer } = await import('vite');
   vite = await createServer({
     root: resolve('web'),
-    server: { middlewareMode: true, hmr: { server: http }, fs: { deny: [
-      '.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/data/**', '**/server/**',
-      '**/tasks/**', '**/SPEC.md',
-    ] } },
+    server: {
+      middlewareMode: true,
+      hmr: { server: http },
+      fs: { allow: [resolve('web'), resolve('node_modules')] },
+    },
   });
   app.use(vite.middlewares);
 } else {
