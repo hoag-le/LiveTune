@@ -1,16 +1,35 @@
 import express from 'express';
 import { createServer } from 'node:http';
+import { basename, dirname } from 'node:path';
 import { Server } from 'socket.io';
 import { createPlayer } from './player.js';
 import { InputError } from './catalog.js';
 
-export async function createApp(store) {
+function sameLocalOrigin(req) {
+  const { host, origin } = req.headers;
+  return /^(?:localhost|127\.0\.0\.1)(?::\d{1,5})?$/i.test(host)
+    && (origin === undefined || origin === 'http://' + host);
+}
+
+export async function createApp(store, files) {
   const app = express();
-  app.use('/audio', express.static('public/audio'));
+  if (files) {
+    app.get('/audio/:id.mp3', (req, res) => {
+      const file = files.get(req.params.id);
+      if (!file) return res.sendStatus(404);
+      res.sendFile(basename(file), { root: dirname(file) });
+    });
+  } else {
+    app.use('/audio', express.static('public/audio'));
+  }
+  app.use('/audio', (error, _req, res, next) => {
+    if (res.headersSent) return next(error);
+    res.sendStatus(error.status ?? 500);
+  });
   const http = createServer(app);
   const io = new Server(http, {
     allowRequest(req, done) {
-      done(null, !req.headers.origin || req.headers.origin === 'http://' + req.headers.host);
+      done(null, sameLocalOrigin(req));
     },
   });
   const player = await createPlayer(store, state => io.emit('state', state));
@@ -18,10 +37,7 @@ export async function createApp(store) {
 
   app.use('/api', (req, res, next) => {
     res.set('Cache-Control', 'no-store');
-    if (!['localhost', '127.0.0.1'].includes(req.hostname)
-      || (req.headers.origin && req.headers.origin !== 'http://' + req.headers.host)) {
-      return res.sendStatus(403);
-    }
+    if (!sameLocalOrigin(req)) return res.sendStatus(403);
     if (req.method === 'POST' && !req.is('application/json')) return res.sendStatus(415);
     next();
   }, express.json({ limit: '8kb' }));
@@ -34,7 +50,8 @@ export async function createApp(store) {
   });
   app.post('/api/player', async (req, res) => res.json(await player.control(req.body)));
   app.use('/api', (_req, res) => res.sendStatus(404));
-  app.use((error, _req, res, _next) => {
+  app.use((error, _req, res, next) => {
+    if (res.headersSent) return next(error);
     if (error instanceof InputError) return res.status(400).json({ error: error.message });
     if (error.status === 400 || error.status === 413) {
       return res.status(error.status).json({ error: 'Dữ liệu không hợp lệ.' });

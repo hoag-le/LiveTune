@@ -15,18 +15,30 @@ export function normalize(text) {
 
 export class InputError extends Error {}
 
-export function parseRequest(body) {
-  const { eventId, source, viewer, comment } = body ?? {};
+function matchComment(comment, library) {
+  if (typeof comment !== 'string' || comment.length > 150) throw new InputError('Bình luận không hợp lệ.');
+  const match = /^!p\s+(.+)$/i.exec(comment.trim());
+  if (!match) throw new InputError('Nhập !p và tên bài, ví dụ !p ' + library[0].title + '.');
+  const title = normalize(match[1]);
+  const matches = library.filter(item => normalize(item.title) === title);
+  if (matches.length <= 1) return matches[0];
+  const exact = matches.filter(item => item.title === match[1]);
+  if (exact.length === 1) return exact[0];
+  throw new InputError('Có nhiều bài trùng tên. Hãy chọn bài bằng nút + trong thư viện.');
+}
+
+export function parseRequest(body, library = songs) {
+  const { eventId, source, viewer, comment, songId } = body ?? {};
   if (typeof eventId !== 'string' || !/^[\w-]{1,64}$/.test(eventId)
       || !sources.includes(source) || typeof viewer !== 'string'
-      || !viewer.trim() || viewer.length > 40 || typeof comment !== 'string'
-      || comment.length > 150) {
-    throw new InputError('Kiểm tra nguồn, tên người gửi và nội dung bình luận.');
+      || !viewer.trim() || viewer.length > 40) {
+    throw new InputError('Kiểm tra nguồn và tên người gửi.');
   }
-  const match = /^!p\s+(.+)$/i.exec(comment.trim());
-  if (!match) throw new InputError('Nhập !p và tên bài, ví dụ !p Gió biển.');
-  const title = normalize(match[1]);
-  const song = songs.find(item => normalize(item.title) === title);
+  if (!library.length) throw new InputError('Thư viện chưa có bài hát.');
+  if (songId !== undefined && (source !== 'Studio' || comment !== undefined || typeof songId !== 'string')) {
+    throw new InputError('Yêu cầu bài hát không hợp lệ.');
+  }
+  const song = songId === undefined ? matchComment(comment, library) : library.find(item => item.id === songId);
   if (!song) throw new InputError('Không tìm thấy bài này trong thư viện.');
   return { eventId, source, viewer: viewer.trim(), songId: song.id };
 }

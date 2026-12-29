@@ -16,18 +16,19 @@ export function Library({ state, request }) {
       </label>
     </div>
     <ul>{matches.map(song => <li className="song" key={song.id}>
-      <Cover song={song}/>
+      <Cover song={song} thumbnail/>
       <div className="metadata"><strong>{song.title}</strong><small>{song.genre}</small></div>
       <span className="duration">{time(song.duration)}</span>
       <button className="add" aria-label={'Thêm ' + song.title} title="Thêm vào hàng chờ"
-        onClick={() => request('!p ' + song.title)}><Plus size={19}/></button>
+        onClick={() => request({ songId: song.id })}><Plus size={19}/></button>
     </li>)}</ul>
-    {!matches.length && <div className="empty"><p>Không có bài phù hợp.</p>
+    {!state.songs.length ? <p role="status">Thư viện chưa có bài hát.</p>
+      : !matches.length && <div className="empty"><p>Không có bài phù hợp.</p>
       <button onClick={() => setQuery('')}>Xóa bộ lọc</button></div>}
   </section>;
 }
 
-function Chat({ request, onSuccess, error, clearError }) {
+function Chat({ example, request, onSuccess, error, clearError }) {
   const [source, setSource] = useState('YouTube');
   const [viewer, setViewer] = useState('Minh Anh');
   const [comment, setComment] = useState('');
@@ -35,7 +36,7 @@ function Chat({ request, onSuccess, error, clearError }) {
   async function submit(event) {
     event.preventDefault();
     setSending(true);
-    if (await request(comment, viewer, source)) {
+    if (await request({ comment, viewer, source })) {
       setComment('');
       onSuccess();
     }
@@ -51,7 +52,7 @@ function Chat({ request, onSuccess, error, clearError }) {
     </div>
     <div className="compose">
       <input aria-label="Bình luận" value={comment} onChange={e => setComment(e.target.value)}
-        maxLength={150} placeholder="!p Mưa đầu mùa" required />
+        maxLength={150} placeholder={'!p ' + example} required />
       <button className="send" aria-label="Gửi bình luận" disabled={sending}><SendHorizontal size={18}/></button>
     </div>
     {error && <div className="error" role="alert">{error}
@@ -76,14 +77,15 @@ export function Requests({ state, ...props }) {
         <p>{past ? 'Bài đã phát hết hoặc bỏ qua sẽ xuất hiện ở đây.' : 'Thêm bài từ thư viện hoặc thử gửi lệnh !p trong khung chat bên dưới.'}</p>
       </div> : <ol>{list.map((entry, index) => {
         const song = state.songs.find(s => s.id === entry.songId);
+        if (!song) return null;
         return <li key={entry.id} className="song">
           {!past && <span className="index">{!index && state.playing ? <AudioLines size={16}/> : index + 1}</span>}
-          <Cover song={song}/>
+          <Cover song={song} thumbnail/>
           <div className="metadata"><strong>{song.title}</strong><small>{entry.viewer} · {entry.source}</small></div>
           <span className="duration">{past ? (entry.status === 'played' ? 'Đã phát' : 'Bỏ qua') : time(song.duration)}</span>
         </li>;
       })}</ol>}
     </div>
-    <Chat {...props} onSuccess={() => setPast(false)}/>
+    {state.songs[0] && <Chat example={state.songs[0].title} {...props} onSuccess={() => setPast(false)}/>}
   </section>;
 }

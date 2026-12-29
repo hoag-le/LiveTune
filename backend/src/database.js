@@ -34,6 +34,7 @@ async function connect({ mysqlUrl, mysqlPublicKey, filename = '../data/livetune.
 }
 
 export async function openStore(options = {}) {
+  const library = options.songs ?? songs;
   const { type, query, close } = await connect(options);
   const mysql = type === 'mysql';
   const suffix = mysql ? ' CHARACTER SET utf8mb4 COLLATE utf8mb4_bin' : '';
@@ -44,9 +45,15 @@ export async function openStore(options = {}) {
       id VARCHAR(64) PRIMARY KEY, title VARCHAR(100) NOT NULL,
       genre VARCHAR(50) NOT NULL, duration DOUBLE NOT NULL
     )${suffix}`);
-    for (const song of songs) {
-      await query(`${ignore} INTO songs (id,title,genre,duration) VALUES (?,?,?,?)`,
-        [song.id, song.title, song.genre, song.duration]);
+    const update = mysql
+      ? 'AS incoming ON DUPLICATE KEY UPDATE title=incoming.title, genre=incoming.genre, duration=incoming.duration'
+      : 'ON CONFLICT(id) DO UPDATE SET title=excluded.title, genre=excluded.genre, duration=excluded.duration';
+    const batchSize = 200;
+    for (let i = 0; i < library.length; i += batchSize) {
+      const batch = library.slice(i, i + batchSize);
+      const rows = batch.map(() => '(?,?,?,?)').join(',');
+      await query(`INSERT INTO songs (id,title,genre,duration) VALUES ${rows} ${update}`,
+        batch.flatMap(song => [song.id, song.title, song.genre, song.duration]));
     }
     await query(`CREATE TABLE IF NOT EXISTS requests (
       id INTEGER PRIMARY KEY ${increment},
@@ -62,8 +69,10 @@ export async function openStore(options = {}) {
   }
 
   const fields = 'id, source, viewer, songId, status, createdAt, endedAt';
+  const songIds = library.map(song => song.id);
+  const placeholders = songIds.map(() => '?').join(',') || 'NULL';
   return {
-    type, close,
+    type, close, songs: library,
     async add({ source, eventId, viewer, songId }) {
       const result = await query(`${ignore} INTO requests
         (source,eventId,viewer,songId,createdAt) VALUES (?,?,?,?,?)`,
@@ -72,7 +81,8 @@ export async function openStore(options = {}) {
     },
     queue: () => query(`SELECT ${fields} FROM requests WHERE status='waiting' ORDER BY id`),
     history: () => query(`SELECT ${fields} FROM requests
-      WHERE status IN ('played','skipped') ORDER BY id DESC LIMIT 50`),
+      WHERE status IN ('played','skipped') AND songId IN (${placeholders})
+      ORDER BY id DESC LIMIT 50`, songIds),
     finish: (id, status) => query(
       "UPDATE requests SET status=?, endedAt=? WHERE id=? AND status='waiting'",
       [status, Date.now(), id]),

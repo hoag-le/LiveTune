@@ -8,6 +8,15 @@ const palettes = {
   'nang-san-thuong': ['#d74924', '#ffd976', '#fff69a', '#ed8724', '#a13124', '#4b1c26'],
 };
 
+const colors = Object.values(palettes);
+
+function paletteFor(id) {
+  if (Object.hasOwn(palettes, id)) return palettes[id];
+  let index = 0;
+  for (const char of String(id)) index = (index * 31 + char.codePointAt(0)) % colors.length;
+  return colors[index];
+}
+
 function Forest({ fill, y, step }) {
   return Array.from({ length: Math.ceil(220 / step) }, (_, i) => {
     const x = i * step;
@@ -28,9 +37,9 @@ function Skyline({ fill, y, step }) {
   });
 }
 
-export function Cover({ song }) {
+export function Cover({ song, thumbnail = false }) {
   const uid = useId();
-  const [sky, haze, sun, back, mid, front] = palettes[song.id];
+  const [sky, haze, sun, back, mid, front] = paletteFor(song.id);
   const water = song.id === 'gio-bien';
   const city = song.id === 'pho-dem' || song.id === 'nang-san-thuong';
   return <svg className="cover" aria-hidden="true" viewBox="0 0 200 200">
@@ -38,9 +47,9 @@ export function Cover({ song }) {
       <linearGradient id={uid} x2="0" y2="1">
         <stop stopColor={sky} /><stop offset=".67" stopColor={haze} />
       </linearGradient>
-      <filter id={uid + '-noise'}>
+      {!thumbnail && <filter id={uid + '-noise'}>
         <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" stitchTiles="stitch" />
-      </filter>
+      </filter>}
     </defs>
     <rect width="200" height="200" fill={`url(#${uid})`} />
     <circle cx={city ? 98 : 129} cy="74" r={city ? 46 : 32} fill={sun} />
@@ -63,6 +72,6 @@ export function Cover({ song }) {
     </>}
     {song.id === 'mua-dau-mua' && Array.from({ length: 140 }, (_, i) =>
       <path key={i} d={`M${i * 79 % 206} ${i * i % 199}l-4 10`} stroke="#fff" opacity=".18" />)}
-    <rect width="200" height="200" opacity=".18" filter={`url(#${uid}-noise)`} />
+    {!thumbnail && <rect width="200" height="200" opacity=".18" filter={`url(#${uid}-noise)`} />}
   </svg>;
 }

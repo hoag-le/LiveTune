@@ -1,9 +1,12 @@
-import { InputError, parseRequest, songs } from './catalog.js';
+import { InputError, parseRequest, songs as defaultSongs } from './catalog.js';
 
 // One local channel. Only the server advances the queue, even with several tabs.
 export async function createPlayer(store, publish, now = Date.now) {
-  let queue = await store.queue();
-  let history = await store.history();
+  const { songs = defaultSongs } = store;
+  const tracks = new Map(songs.map(song => [song.id, song]));
+  const available = entry => tracks.has(entry.songId);
+  let queue = (await store.queue()).filter(available);
+  let history = (await store.history()).filter(available);
   let offset = 0;
   let started = null;
   let timer;
@@ -18,7 +21,7 @@ export async function createPlayer(store, publish, now = Date.now) {
   }
 
   function duration() {
-    return songs.find(song => song.id === queue[0].songId).duration;
+    return tracks.get(queue[0].songId).duration;
   }
 
   function schedule() {
@@ -58,10 +61,10 @@ export async function createPlayer(store, publish, now = Date.now) {
 
   function request(body) {
     return run(async () => {
-      const added = await store.add(parseRequest(body));
+      const added = await store.add(parseRequest(body, songs));
       if (added) {
         const empty = !queue.length;
-        queue = await store.queue();
+        queue = (await store.queue()).filter(available);
         if (empty && body.play === true) started = now();
       }
       return { added };
@@ -76,7 +79,7 @@ export async function createPlayer(store, publish, now = Date.now) {
           started ??= now();
           break;
         case 'pause':
-          offset = elapsed();
+          offset = Math.min(elapsed(), duration());
           started = null;
           break;
         case 'seek':

@@ -25,16 +25,16 @@ export function useStudio() {
         body: JSON.stringify(body),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error);
-      return true;
-    } catch (error) {
-      setError(error.message || 'Không thể kết nối tới máy chủ.');
-      return false;
+      if (response.ok) return true;
+      setError(result?.error || 'Không thể kết nối tới máy chủ.');
+    } catch {
+      setError('Không thể kết nối tới máy chủ.');
     }
+    return false;
   }
 
-  function request(comment, viewer = 'Streamer', source = 'Studio', play = false) {
-    return send('requests', { eventId: crypto.randomUUID(), comment, viewer, source, play });
+  function request(details) {
+    return send('requests', { eventId: crypto.randomUUID(), viewer: 'Streamer', source: 'Studio', ...details });
   }
 
   function control(action, position) {

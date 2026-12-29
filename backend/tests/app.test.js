@@ -1,15 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
+import { get } from 'node:http';
+import { spawnSync } from 'node:child_process';
+import { copyFileSync, mkdtempSync, readFileSync, rmSync, unlinkSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { io } from 'socket.io-client';
 import { openStore } from '../src/database.js';
 import { createApp } from '../src/app.js';
+import { localLibrary } from '../src/localLibrary.js';
 
 const event = { source: 'YouTube', viewer: 'An', comment: '!p gió biển', eventId: '1' };
 
-async function fixture(t) {
-  const db = await openStore({ filename: ':memory:' });
-  const app = await createApp(db);
+async function fixture(t, library) {
+  const db = await openStore({ filename: ':memory:', songs: library?.songs });
+  const app = await createApp(db, library?.files);
   app.http.listen(0, '127.0.0.1');
   await once(app.http, 'listening');
   t.after(app.close);
@@ -23,6 +28,53 @@ async function fixture(t) {
     }),
   };
 }
+
+test('local MP3 in a relative dot directory supports playback, seeking and removal', async t => {
+  if (spawnSync('ffprobe', ['-version']).error?.code === 'ENOENT') return t.skip('Requires ffprobe');
+  const dir = mkdtempSync('.music-');
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const file = join(dir, '-Gió biển.MP3');
+  copyFileSync('public/audio/gio-bien.mp3', file);
+  const library = await localLibrary(dir);
+  const { url, state, post } = await fixture(t, library);
+  const [song] = (await state()).songs;
+  const direct = { source: 'Studio', eventId: 'add', viewer: 'Streamer', songId: song.id, play: true };
+  assert.equal((await post('requests', direct)).status, 201);
+  const current = await state();
+  assert.equal(current.queue[0].songId, song.id);
+  assert.equal(current.playing, true);
+  const path = url + '/audio/' + song.id + '.mp3';
+  const audio = await fetch(path);
+  assert.equal(audio.status, 200);
+  assert.equal(audio.headers.get('content-type'), 'audio/mpeg');
+  assert.deepEqual(Buffer.from(await audio.arrayBuffer()), readFileSync(file));
+  assert.equal(library.files.get(song.id), resolve(file));
+  assert.equal(song.title, '-Gió biển');
+  assert.equal(song.genre, 'MP3');
+  assert.ok(song.duration > 23 && song.duration < 24);
+  const range = await fetch(path, { headers: { Range: 'bytes=0-15' } });
+  assert.equal(range.status, 206);
+  assert.equal((await range.arrayBuffer()).byteLength, 16);
+  assert.equal((await fetch(url + '/audio/gio-bien.mp3')).status, 404);
+  unlinkSync(file);
+  assert.equal((await fetch(path)).status, 404);
+});
+
+test('API and Socket.IO require a local Host and a matching Origin when present', async t => {
+  const { url } = await fixture(t);
+  for (const path of ['/api/state', '/socket.io/?EIO=4&transport=polling']) {
+    async function status(host, origin) {
+      const headers = origin ? { host, origin } : { host };
+      const [response] = await once(get(url + path, { headers }), 'response');
+      response.resume();
+      return response.statusCode;
+    }
+    assert.equal(await status('outside.invalid:3001', 'http://outside.invalid:3001'), 403);
+    assert.equal(await status('outside.invalid'), 403);
+    assert.equal(await status('localhost:5173', 'http://localhost:3001'), 403);
+    assert.equal(await status('localhost:5173', 'http://localhost:5173'), 200);
+  }
+});
 
 test('invalid and cross-origin submissions leave the queue unchanged', async t => {
   const { post, state } = await fixture(t);

@@ -44,21 +44,30 @@ function AudioOutput({ state, song, volume }) {
 
 function Progress({ state, song, control }) {
   const [position, setPosition] = useState(() => elapsed(state));
+  const max = Math.max(0, Math.ceil(song.duration * 10) - 1) / 10;
+  const pendingSeek = useRef(null);
+  useEffect(() => () => clearTimeout(pendingSeek.current), []);
   useEffect(() => {
-    const update = () => setPosition(Math.min(elapsed(state), song.duration));
+    const update = () => {
+      if (!pendingSeek.current) setPosition(Math.min(elapsed(state), song.duration));
+    };
     update();
     if (!state.playing) return;
     const tick = setInterval(update, 200);
     return () => clearInterval(tick);
   }, [state, song]);
   return <div className="progress">
-    <input aria-label="Tua bài" type="range" min="0" max={(song.duration - 0.1).toFixed(1)} step="0.1"
-      value={position} disabled={!state.queue.length}
+    <input aria-label="Tua bài" type="range" min="0" max={max} step="0.1"
+      value={Math.min(position, max)} disabled={!state.queue.length || max === 0}
       style={{ '--fill': position / song.duration * 100 + '%' }}
       onChange={event => {
         const next = Number(event.target.value);
         setPosition(next);
-        control('seek', next);
+        clearTimeout(pendingSeek.current);
+        pendingSeek.current = setTimeout(() => {
+          pendingSeek.current = null;
+          control('seek', next);
+        }, 120);
       }} />
     <div><span>{time(position)}</span><span>{time(song.duration)}</span></div>
   </div>;
@@ -68,9 +77,10 @@ export function Player({ state, request, control, overlay }) {
   const item = state.queue[0];
   const song = state.songs.find(track => track.id === item?.songId) || state.songs[0];
   const [volume, setVolume] = useState(0.7);
+  if (!song) return null;
   const { playing } = state;
   const status = playing ? 'Đang phát' : item ? 'Tạm dừng' : 'Sẵn sàng';
-  const toggle = () => item ? control(playing ? 'pause' : 'play') : request('!p ' + song.title, 'Streamer', 'Studio', true);
+  const toggle = () => item ? control(playing ? 'pause' : 'play') : request({ songId: song.id, play: true });
   if (overlay) {
     const options = new URLSearchParams(location.search);
     if (!item) return options.has('preview')
@@ -91,10 +101,10 @@ export function Player({ state, request, control, overlay }) {
     <div className="details">
       <span className="label"><AudioLines size={16}/>{status}</span>
       <h1>{song.title}</h1>
-      <p>{item ? 'Yêu cầu bởi ' + item.viewer : song.genre + ' · LiveTune Sessions'}</p>
+      <p>{item ? 'Yêu cầu bởi ' + item.viewer : song.genre}</p>
     </div>
     <div className="transport">
-      <Progress state={state} song={song} control={control} />
+      <Progress key={item?.id} state={state} song={song} control={control} />
       <div className="controls">
         <button title="Phát lại từ đầu" aria-label="Phát lại từ đầu" disabled={!item}
           onClick={() => control('seek', 0)}><RotateCcw size={19}/></button>

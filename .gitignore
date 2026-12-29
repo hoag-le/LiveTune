@@ -5,5 +5,7 @@ dist/
 !.env.example
 /tasks/
 /data/
+/music/
+/docker-compose.override.yml
 *.log
 backend/data/

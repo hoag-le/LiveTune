@@ -68,13 +68,26 @@ Sao chép [backend/.env.example](backend/.env.example) thành `backend/.env` đ�
 | Biến | Ý nghĩa |
 | --- | --- |
 | `PORT` | Cổng backend, mặc định `3001`. |
+| `MUSIC_DIR` | Thư mục MP3 thay cho 5 bài mẫu. Có thể dùng đường dẫn tuyệt đối hoặc tương đối tính từ `backend/`. |
 | `SQLITE_FILE` | Đường dẫn tệp dữ liệu, tính từ backend, mặc định là `../data/livetune.db`. |
 | `MYSQL_URL` | Khi có giá trị, ứng dụng dùng MySQL thay cho SQLite. Ví dụ `mysql://livetune:YOUR_PASSWORD@127.0.0.1:3306/livetune`. |
 | `MYSQL_PUBLIC_KEY` | Đường dẫn đến tệp `public_key.pem` đáng tin cậy của máy chủ MySQL nếu phương thức xác thực yêu cầu. |
 
-Với MySQL 8, tạo trước một database riêng và cấp quyền tạo bảng, đọc, thêm và cập nhật dữ liệu cho tài khoản ứng dụng. LiveTune tự tạo bảng `songs` và `requests`, sau đó nạp danh mục mẫu. Đổi hệ quản trị sẽ dùng kho dữ liệu riêng. Không đưa tệp `.env` vào Git.
+Với MySQL 8.0.19 trở lên, tạo trước một database riêng và cấp quyền tạo bảng, đọc, thêm và cập nhật dữ liệu cho tài khoản ứng dụng. LiveTune tự tạo bảng `songs` và `requests`, sau đó nạp danh mục đang dùng. Đổi hệ quản trị sẽ dùng kho dữ liệu riêng. Không đưa tệp `.env` vào Git.
 
 Máy chủ chỉ lắng nghe trên `127.0.0.1`. Bản cục bộ chưa có xác thực, nên giữ cổng điều khiển trên máy cá nhân.
+
+### Dùng thư viện MP3 riêng
+
+1. Cài FFmpeg và kiểm tra lệnh `ffprobe -version` trong terminal chạy backend.
+2. Tạo thư mục `music/` ở thư mục gốc LiveTune và đặt các tệp MP3 trực tiếp vào đó. Thêm `MUSIC_DIR=../music` vào `backend/.env`. Cũng có thể trỏ tới một thư mục có sẵn, ví dụ `MUSIC_DIR="D:/Nhạc của tôi"`.
+3. Khởi động lại backend sau mỗi lần thay đổi thư viện. Xóa hoặc bỏ trống `MUSIC_DIR` để dùng lại 5 bài mẫu.
+
+LiveTune bỏ qua thư mục con, liên kết tượng trưng và tệp có tên bắt đầu bằng dấu chấm. Tệp hỏng hoặc thiếu thời lượng sẽ có cảnh báo. Nếu không có bài hợp lệ, backend dừng và báo lỗi.
+
+Tên bài lấy từ tên tệp, bỏ đuôi `.mp3` và phần lặp như `Song [Song]` thành `Song`. LiveTune giữ tối đa 100 ký tự cho tên bài và 50 cho nghệ sĩ, hiển thị `MP3` nếu thiếu nghệ sĩ. Dùng tên hiển thị khi gửi lệnh `!p`. Khi có nhiều bài trùng tên, dùng nút **+** để chọn đúng tệp.
+
+Hàng chờ và 50 lượt lịch sử gần nhất chỉ hiển thị các bài thuộc thư viện hiện tại. Các yêu cầu cũ vẫn được lưu. ID bài phụ thuộc vào tên tệp nên đổi tên sẽ tạo ID mới.
 
 ## Kiểm thử và build
 
@@ -82,8 +95,9 @@ Chạy từ thư mục gốc sau khi đã cài thư viện của cả hai phần
 
 | Lệnh | Chức năng |
 | --- | --- |
-| `npm --prefix backend test` | Kiểm thử API, Socket.IO, hàng chờ và SQLite trong bộ nhớ |
+| `npm --prefix backend test` | Kiểm thử API, Socket.IO, thư viện MP3 và SQLite. Bài kiểm thử phát MP3 thật cần `ffprobe`. |
 | `npm --prefix backend start` | Chạy API không theo dõi thay đổi mã nguồn |
+| `npm --prefix frontend test` | Kiểm thử hiển thị thư viện, trình phát và khung chat |
 | `npm --prefix frontend run build` | Biên dịch React vào `frontend/dist/` |
 | `npm --prefix frontend run preview` | Xem bản build tại [cổng 4173](http://127.0.0.1:4173) khi backend đang chạy |
 
@@ -93,10 +107,22 @@ GitHub Actions kiểm tra [frontend](.github/workflows/frontend.yml) và [backen
 
 Nếu đã cài Docker Compose, dừng hai dịch vụ trên máy rồi chạy `docker compose up --build` ở thư mục gốc. Mở [LiveTune](http://127.0.0.1:5173). Nginx phục vụ frontend và chuyển tiếp yêu cầu tới backend. Docker lưu SQLite trong volume riêng. Dùng `docker compose down` để dừng.
 
+Image backend đã có `ffprobe`. Để dùng nhạc riêng, tạo `docker-compose.override.yml` cạnh `docker-compose.yml` với nội dung dưới đây rồi chạy lại `docker compose up --build`. Thư mục `music/` được gắn ở chế độ chỉ đọc.
+
+```yaml
+services:
+  backend:
+    environment:
+      MUSIC_DIR: /music
+    volumes:
+      - ./music:/music:ro
+```
+
 ## Kiến trúc
 
 - [`frontend/src/`](frontend/src/) chứa giao diện React, trình phát HTML Audio, khung chat, hàng chờ và overlay.
-- [`backend/src/catalog.js`](backend/src/catalog.js) quản lý danh mục và kiểm tra lệnh. Các nguồn chat dùng chung định dạng `{ source, eventId, viewer, comment }`. Cùng một nguồn và mã sự kiện chỉ tạo một yêu cầu.
+- [`backend/src/localLibrary.js`](backend/src/localLibrary.js) đọc thời lượng và nghệ sĩ từ MP3 khi cấu hình `MUSIC_DIR`.
+- [`backend/src/catalog.js`](backend/src/catalog.js) quản lý danh mục và kiểm tra lệnh. Các nguồn chat dùng chung định dạng `{ source, eventId, viewer, comment }`. Các nút trong Studio gửi `songId` thay cho `comment`. Cùng một nguồn và mã sự kiện chỉ tạo một yêu cầu.
 - [`backend/src/player.js`](backend/src/player.js) điều khiển phát nhạc và chuyển bài ở máy chủ để nhiều cửa sổ cùng mở vẫn chỉ chuyển một lần.
 - [`backend/src/app.js`](backend/src/app.js) cung cấp API Express và gửi sự kiện `state` qua Socket.IO khi kết nối hoặc thay đổi trạng thái.
 - [`backend/src/database.js`](backend/src/database.js) lưu danh mục, yêu cầu và lịch sử bằng SQLite hoặc MySQL.
