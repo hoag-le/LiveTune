@@ -1,0 +1,43 @@
+
+> livetune-backend@0.1.0 test
+> node --test tests/*.test.js
+
+✔ local MP3 in a relative dot directory supports playback, seeking and removal (928.0028ms)
+✔ API and Socket.IO require a local Host and a matching Origin when present (25.721ms)
+✔ invalid and cross-origin submissions leave the queue unchanged (11.7618ms)
+✔ duplicate protection, reconnect, playback and stale skip guard (43.348ms)
+✔ server automatically advances once when the current track ends (130.4704ms)
+✔ only visible, readable MP3 files with a valid duration enter the catalog (14.6189ms)
+✔ file names and artist tags fit existing columns without broken Unicode (2.6741ms)
+✔ empty directory and missing ffprobe have distinct setup errors (2.5812ms)
+✔ five playable samples and Vietnamese command matching (4.3385ms)
+✔ same event only once per platform, FIFO and history (11.6995ms)
+✔ chat matches the active catalog and gives usable errors for invalid or ambiguous requests (0.3872ms)
+✔ Studio can select a specific track by ID and cannot bypass the active catalog (0.2689ms)
+✔ a delayed pause cannot move past the end of a track (0.8656ms)
+✔ the player filters unavailable songs on startup and after a request (0.6144ms)
+✔ catalog import includes full batches and the final partial batch (9.1423ms)
+✔ switching catalogs retains matching history before the limit and refreshes metadata (309.2807ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4954.3499
+
+> livetune-frontend@0.1.0 test
+> node --test tests/*.test.js
+
+✔ seeking is disabled only when no positive 0.1s step fits before the end (26.5282ms)
+✔ a custom catalog renders non-hex IDs, chat example and lightweight thumbnails (8.9758ms)
+✔ an empty catalog has no audio source or chat command (1.7501ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1352.8719

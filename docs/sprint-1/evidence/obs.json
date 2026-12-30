@@ -1,0 +1,24 @@
+{
+  "OB02": {
+    "inputSettings": {
+      "url": "http://127.0.0.1:39149/overlay",
+      "width": 1920,
+      "height": 1080,
+      "reroute_audio": true
+    },
+    "peak": 0,
+    "events": 83,
+    "position": 5.217
+  },
+  "OB03": {
+    "inputSettings": {
+      "url": "http://127.0.0.1:39149/overlay?audio=1",
+      "width": 1920,
+      "height": 1080,
+      "reroute_audio": true
+    },
+    "peak": 0.4784403145313263,
+    "events": 84,
+    "position": 10.437
+  }
+}

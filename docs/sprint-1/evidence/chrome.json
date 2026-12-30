@@ -1,0 +1,700 @@
+{
+  "chrome": "159.0.8154.113",
+  "OB01": [
+    "http://127.0.0.1:39149/overlay?preview=1",
+    "Đang chờ bài"
+  ],
+  "TV01": [
+    [
+      "Mưa đầu mùaLo-fi0:23",
+      "Gió biểnBossa nova0:23",
+      "Phố đêmSynthwave0:21",
+      "Miền yên tĩnhPiano0:23",
+      "Nắng sân thượngFunk0:22"
+    ],
+    5
+  ],
+  "TV02": [
+    [
+      "Mưa đầu mùaLo-fi0:23"
+    ],
+    [
+      "Gió biểnBossa nova0:23"
+    ],
+    []
+  ],
+  "TV03": [
+    "",
+    5
+  ],
+  "VH02": [
+    [
+      12,
+      85,
+      367
+    ],
+    [
+      12,
+      805,
+      367
+    ],
+    [
+      12,
+      340,
+      367
+    ]
+  ],
+  "PH02": {
+    "queue": [
+      {
+        "id": 1,
+        "source": "Studio",
+        "viewer": "Streamer",
+        "songId": "mua-dau-mua",
+        "status": "waiting",
+        "createdAt": 1798514350162,
+        "endedAt": null
+      }
+    ],
+    "history": [],
+    "songs": [
+      {
+        "id": "mua-dau-mua",
+        "title": "Mưa đầu mùa",
+        "genre": "Lo-fi",
+        "duration": 23.4
+      },
+      {
+        "id": "gio-bien",
+        "title": "Gió biển",
+        "genre": "Bossa nova",
+        "duration": 23.6
+      },
+      {
+        "id": "pho-dem",
+        "title": "Phố đêm",
+        "genre": "Synthwave",
+        "duration": 21.6
+      },
+      {
+        "id": "mien-yen-tinh",
+        "title": "Miền yên tĩnh",
+        "genre": "Piano",
+        "duration": 23.5
+      },
+      {
+        "id": "nang-san-thuong",
+        "title": "Nắng sân thượng",
+        "genre": "Funk",
+        "duration": 22.9
+      }
+    ],
+    "playing": true,
+    "position": 0.007
+  },
+  "TV04": [
+    {
+      "id": 2,
+      "source": "Studio",
+      "viewer": "Streamer",
+      "songId": "gio-bien",
+      "status": "waiting",
+      "createdAt": 1798514353215,
+      "endedAt": null
+    }
+  ],
+  "YC05": [
+    [
+      "hello",
+      400,
+      {
+        "error": "Nhập !p và tên bài, ví dụ !p Mưa đầu mùa."
+      },
+      0
+    ],
+    [
+      "!p",
+      400,
+      {
+        "error": "Nhập !p và tên bài, ví dụ !p Mưa đầu mùa."
+      },
+      0
+    ]
+  ],
+  "YC06": [
+    400,
+    [
+      "Không tìm thấy bài này trong thư viện."
+    ],
+    "!p Abcxyz",
+    1
+  ],
+  "YC02": [
+    [
+      201,
+      [],
+      "",
+      2
+    ],
+    "true"
+  ],
+  "YC03": [
+    [
+      201,
+      [],
+      "",
+      3
+    ],
+    [
+      201,
+      [],
+      "",
+      4
+    ]
+  ],
+  "YC01": [
+    {
+      "id": 2,
+      "source": "Studio",
+      "viewer": "Streamer",
+      "songId": "gio-bien",
+      "status": "waiting",
+      "createdAt": 1798514353215,
+      "endedAt": null
+    },
+    {
+      "id": 3,
+      "source": "YouTube",
+      "viewer": "An",
+      "songId": "mua-dau-mua",
+      "status": "waiting",
+      "createdAt": 1798514360872,
+      "endedAt": null
+    },
+    {
+      "id": 4,
+      "source": "TikTok",
+      "viewer": "Mai",
+      "songId": "mua-dau-mua",
+      "status": "waiting",
+      "createdAt": 1798514362883,
+      "endedAt": null
+    },
+    {
+      "id": 5,
+      "source": "Khác",
+      "viewer": "Bình",
+      "songId": "mua-dau-mua",
+      "status": "waiting",
+      "createdAt": 1798514364897,
+      "endedAt": null
+    }
+  ],
+  "HC01": [
+    [
+      "1Gió biểnStreamer · Studio0:23",
+      "2Mưa đầu mùaAn · YouTube0:23",
+      "3Mưa đầu mùaMai · TikTok0:23",
+      "4Mưa đầu mùaBình · Khác0:23"
+    ],
+    [
+      "4"
+    ]
+  ],
+  "PH01": [
+    [
+      "Tạm dừngGió biểnYêu cầu bởi Streamer0:000:23"
+    ],
+    1
+  ],
+  "HC02": [
+    [
+      "Gió biểnStreamer · Studio0:23",
+      "2Mưa đầu mùaAn · YouTube0:23",
+      "3Mưa đầu mùaMai · TikTok0:23",
+      "4Mưa đầu mùaBình · Khác0:23"
+    ],
+    [
+      "Đang phátGió biểnYêu cầu bởi Streamer"
+    ],
+    [
+      0.69,
+      false,
+      0.7,
+      4
+    ],
+    [
+      0.81,
+      false,
+      0.7,
+      4
+    ]
+  ],
+  "AT03": {
+    "simulated": false,
+    "label": "Bật âm thanh",
+    "audio": [
+      2.688982,
+      false
+    ],
+    "position": 2.76
+  },
+  "AT01": [
+    [
+      0.87,
+      false,
+      0.7,
+      4
+    ],
+    [
+      1.09,
+      false,
+      0.1,
+      4
+    ],
+    [
+      1.18,
+      false,
+      0.7,
+      4
+    ]
+  ],
+  "OB03": [
+    [
+      4.19,
+      false,
+      0,
+      4
+    ],
+    "Gió biển",
+    [
+      4.27,
+      false,
+      1,
+      4
+    ]
+  ],
+  "AT02": [
+    [
+      4.22,
+      false,
+      0,
+      4
+    ],
+    [
+      4.29,
+      false,
+      0.7,
+      4
+    ],
+    [
+      6.12,
+      false,
+      0.7,
+      4
+    ],
+    [
+      6.21,
+      false,
+      0.7,
+      4
+    ]
+  ],
+  "PH03": [
+    [
+      7.99,
+      true,
+      0.7,
+      4
+    ],
+    [
+      8.06,
+      true,
+      0.7,
+      4
+    ],
+    8.111
+  ],
+  "PH04": [
+    [
+      8.55,
+      false,
+      0.7,
+      4
+    ],
+    2
+  ],
+  "PH06": [
+    [
+      0.11,
+      false,
+      0.7,
+      4
+    ],
+    [
+      0,
+      true,
+      0.7,
+      4
+    ]
+  ],
+  "PH05": [
+    [
+      11.8,
+      true,
+      0.7,
+      4
+    ],
+    [
+      11.8,
+      true,
+      0.7,
+      4
+    ],
+    11.8
+  ],
+  "PH07": [
+    false,
+    true
+  ],
+  "HC04": [
+    {
+      "queue": [
+        {
+          "id": 4,
+          "source": "TikTok",
+          "viewer": "Mai",
+          "songId": "mua-dau-mua",
+          "status": "waiting",
+          "createdAt": 1798514362883,
+          "endedAt": null
+        },
+        {
+          "id": 5,
+          "source": "Khác",
+          "viewer": "Bình",
+          "songId": "mua-dau-mua",
+          "status": "waiting",
+          "createdAt": 1798514364897,
+          "endedAt": null
+        }
+      ],
+      "history": [
+        {
+          "id": 3,
+          "source": "YouTube",
+          "viewer": "An",
+          "songId": "mua-dau-mua",
+          "status": "skipped",
+          "createdAt": 1798514360872,
+          "endedAt": 1798514389264
+        },
+        {
+          "id": 2,
+          "source": "Studio",
+          "viewer": "Streamer",
+          "songId": "gio-bien",
+          "status": "skipped",
+          "createdAt": 1798514353215,
+          "endedAt": 1798514385149
+        },
+        {
+          "id": 1,
+          "source": "Studio",
+          "viewer": "Streamer",
+          "songId": "mua-dau-mua",
+          "status": "skipped",
+          "createdAt": 1798514350162,
+          "endedAt": 1798514352179
+        }
+      ],
+      "songs": [
+        {
+          "id": "mua-dau-mua",
+          "title": "Mưa đầu mùa",
+          "genre": "Lo-fi",
+          "duration": 23.4
+        },
+        {
+          "id": "gio-bien",
+          "title": "Gió biển",
+          "genre": "Bossa nova",
+          "duration": 23.6
+        },
+        {
+          "id": "pho-dem",
+          "title": "Phố đêm",
+          "genre": "Synthwave",
+          "duration": 21.6
+        },
+        {
+          "id": "mien-yen-tinh",
+          "title": "Miền yên tĩnh",
+          "genre": "Piano",
+          "duration": 23.5
+        },
+        {
+          "id": "nang-san-thuong",
+          "title": "Nắng sân thượng",
+          "genre": "Funk",
+          "duration": 22.9
+        }
+      ],
+      "playing": true,
+      "position": 0.404
+    },
+    {
+      "queue": [
+        {
+          "id": 4,
+          "source": "TikTok",
+          "viewer": "Mai",
+          "songId": "mua-dau-mua",
+          "status": "waiting",
+          "createdAt": 1798514362883,
+          "endedAt": null
+        },
+        {
+          "id": 5,
+          "source": "Khác",
+          "viewer": "Bình",
+          "songId": "mua-dau-mua",
+          "status": "waiting",
+          "createdAt": 1798514364897,
+          "endedAt": null
+        }
+      ],
+      "history": [
+        {
+          "id": 3,
+          "source": "YouTube",
+          "viewer": "An",
+          "songId": "mua-dau-mua",
+          "status": "skipped",
+          "createdAt": 1798514360872,
+          "endedAt": 1798514389260
+        },
+        {
+          "id": 2,
+          "source": "Studio",
+          "viewer": "Streamer",
+          "songId": "gio-bien",
+          "status": "skipped",
+          "createdAt": 1798514353215,
+          "endedAt": 1798514385146
+        },
+        {
+          "id": 1,
+          "source": "Studio",
+          "viewer": "Streamer",
+          "songId": "mua-dau-mua",
+          "status": "skipped",
+          "createdAt": 1798514350162,
+          "endedAt": 1798514352176
+        }
+      ],
+      "songs": [
+        {
+          "id": "mua-dau-mua",
+          "title": "Mưa đầu mùa",
+          "genre": "Lo-fi",
+          "duration": 23.4
+        },
+        {
+          "id": "gio-bien",
+          "title": "Gió biển",
+          "genre": "Bossa nova",
+          "duration": 23.6
+        },
+        {
+          "id": "pho-dem",
+          "title": "Phố đêm",
+          "genre": "Synthwave",
+          "duration": 21.6
+        },
+        {
+          "id": "mien-yen-tinh",
+          "title": "Miền yên tĩnh",
+          "genre": "Piano",
+          "duration": 23.5
+        },
+        {
+          "id": "nang-san-thuong",
+          "title": "Nắng sân thượng",
+          "genre": "Funk",
+          "duration": 22.9
+        }
+      ],
+      "playing": false,
+      "position": 0
+    }
+  ],
+  "VH01": [
+    [
+      "Đang kết nối…"
+    ],
+    true
+  ],
+  "OB04": [
+    0,
+    0,
+    "Đang chờ bài"
+  ],
+  "HC03": [
+    "1Mưa đầu mùaMai · TikTok0:23",
+    "2Mưa đầu mùaBình · Khác0:23",
+    "3Mưa đầu mùaLan · YouTube0:23"
+  ],
+  "AT04": [
+    "Không tải được bài. Thử lại",
+    [
+      0,
+      true,
+      0.7,
+      4
+    ],
+    []
+  ],
+  "PH09": [
+    [
+      1,
+      true,
+      {
+        "id": 5,
+        "source": "Khác",
+        "viewer": "Bình",
+        "songId": "mua-dau-mua",
+        "status": "played",
+        "createdAt": 1798514364897,
+        "endedAt": 1798514398242
+      },
+      [
+        "Đang phátMưa đầu mùaYêu cầu bởi Lan"
+      ]
+    ],
+    [
+      0,
+      false,
+      {
+        "id": 6,
+        "source": "YouTube",
+        "viewer": "Lan",
+        "songId": "mua-dau-mua",
+        "status": "played",
+        "createdAt": 1798514390860,
+        "endedAt": 1798514399755
+      },
+      [
+        "Sẵn sàngMưa đầu mùaLo-fi"
+      ]
+    ]
+  ],
+  "LS01": [
+    {
+      "id": 6,
+      "source": "YouTube",
+      "viewer": "Lan",
+      "songId": "mua-dau-mua",
+      "status": "played",
+      "createdAt": 1798514390860,
+      "endedAt": 1798514399755
+    },
+    {
+      "id": 5,
+      "source": "Khác",
+      "viewer": "Bình",
+      "songId": "mua-dau-mua",
+      "status": "played",
+      "createdAt": 1798514364897,
+      "endedAt": 1798514398242
+    },
+    {
+      "id": 4,
+      "source": "TikTok",
+      "viewer": "Mai",
+      "songId": "mua-dau-mua",
+      "status": "skipped",
+      "createdAt": 1798514362883,
+      "endedAt": 1798514394957
+    },
+    {
+      "id": 3,
+      "source": "YouTube",
+      "viewer": "An",
+      "songId": "mua-dau-mua",
+      "status": "skipped",
+      "createdAt": 1798514360872,
+      "endedAt": 1798514389260
+    },
+    {
+      "id": 2,
+      "source": "Studio",
+      "viewer": "Streamer",
+      "songId": "gio-bien",
+      "status": "skipped",
+      "createdAt": 1798514353215,
+      "endedAt": 1798514385146
+    },
+    {
+      "id": 1,
+      "source": "Studio",
+      "viewer": "Streamer",
+      "songId": "mua-dau-mua",
+      "status": "skipped",
+      "createdAt": 1798514350162,
+      "endedAt": 1798514352176
+    }
+  ],
+  "LS02": [
+    "Mưa đầu mùaQA 52 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 51 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 50 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 49 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 48 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 47 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 46 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 45 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 44 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 43 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 42 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 41 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 40 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 39 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 38 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 37 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 36 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 35 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 34 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 33 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 32 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 31 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 30 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 29 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 28 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 27 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 26 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 25 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 24 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 23 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 22 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 21 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 20 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 19 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 18 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 17 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 16 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 15 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 14 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 13 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 12 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 11 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 10 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 9 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 8 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 7 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 6 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 5 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 4 · YouTubeBỏ qua",
+    "Mưa đầu mùaQA 3 · YouTubeBỏ qua"
+  ]
+}

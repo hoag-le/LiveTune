@@ -1,0 +1,18 @@
+VH10 · ĐẠT · 29/12/2026 · 12:04–12:07 (giờ Việt Nam)
+Lệnh chạy từ thư mục gốc: node docs/sprint-1/check-vh10.mjs
+Docker Compose dùng cổng thử 39151 và 39152. Xem nhật ký build trong VH10-build.txt.
+Sau docker compose down và up, SQLite khôi phục đúng một lượt, cùng người gửi và bài Mưa đầu mùa.
+
+LiveTune • VH10 • d30e6f7
+2026-12-29T05:04:53.150Z lt-qa-26743698-2e84-452d-9e25-a6e567947ff7 http://127.0.0.1:39152
+Docker Compose version v5.8.1
+Compose config OK
+29.10.2 linux
+GET /api/health { ok: true, database: 'sqlite' }
+GET / 200 nginx/1.30.9
+Socket.IO state 5 songs, empty queue
+MP3 200 514196 bytes
+POST /api/requests 201 lt-qa-26743698-2e84-452d-9e25-a6e56794
+GET /api/health { ok: true, database: 'sqlite' }
+Restored after down/up lt-qa-26743698-2e84-452d-9e25-a6e56794 mua-dau-mua
+VH10 PASS • UI, API, MP3, Socket.IO, SQLite volume

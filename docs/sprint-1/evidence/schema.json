@@ -1,0 +1,51 @@
+[
+  {
+    "v": "8.0.43"
+  },
+  [
+    {
+      "id": 1,
+      "channelId": 1,
+      "source": "YouTube",
+      "eventId": "evt1"
+    },
+    {
+      "id": 2,
+      "channelId": 2,
+      "source": "YouTube",
+      "eventId": "evt1"
+    }
+  ],
+  {
+    "name": "same channel duplicate",
+    "expected": "ER_DUP_ENTRY",
+    "actual": "ER_DUP_ENTRY"
+  },
+  {
+    "name": "cross-channel reference",
+    "expected": "ER_NO_REFERENCED_ROW_2",
+    "actual": "ER_NO_REFERENCED_ROW_2"
+  },
+  {
+    "name": "played without end time",
+    "expected": "ER_CHECK_CONSTRAINT_VIOLATED",
+    "actual": "ER_CHECK_CONSTRAINT_VIOLATED"
+  },
+  {
+    "name": "playing without current request",
+    "expected": "ER_CHECK_CONSTRAINT_VIOLATED",
+    "actual": "ER_CHECK_CONSTRAINT_VIOLATED"
+  },
+  [
+    {
+      "channelId": 1,
+      "currentRequestId": null,
+      "version": 1
+    },
+    {
+      "channelId": 2,
+      "currentRequestId": 2,
+      "version": 0
+    }
+  ]
+]
