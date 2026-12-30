@@ -1,0 +1,145 @@
+{
+  "VH03": {
+    "ok": true,
+    "database": "sqlite"
+  },
+  "VH08": [
+    {
+      "name": "songs"
+    },
+    {
+      "name": "requests"
+    },
+    {
+      "name": "sqlite_sequence"
+    }
+  ],
+  "YC04": [
+    [
+      {
+        "viewer": ""
+      },
+      400
+    ],
+    [
+      {
+        "viewer": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      400
+    ],
+    [
+      {
+        "comment": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      400
+    ],
+    [
+      {
+        "source": "abc"
+      },
+      400
+    ],
+    [
+      {
+        "eventId": "a b"
+      },
+      400
+    ],
+    [
+      {
+        "comment": "!p mua"
+      },
+      400
+    ]
+  ],
+  "VH07": [
+    403,
+    415
+  ],
+  "YC07_VH05": [
+    201,
+    200,
+    201
+  ],
+  "VH04": {
+    "queue": [
+      {
+        "id": 1,
+        "source": "YouTube",
+        "viewer": "An",
+        "songId": "mua-dau-mua",
+        "status": "waiting",
+        "createdAt": 1798514141292,
+        "endedAt": null
+      },
+      {
+        "id": 3,
+        "source": "YouTube",
+        "viewer": "An",
+        "songId": "mua-dau-mua",
+        "status": "waiting",
+        "createdAt": 1798514141300,
+        "endedAt": null
+      }
+    ],
+    "history": [],
+    "songs": [
+      {
+        "id": "mua-dau-mua",
+        "title": "Mưa đầu mùa",
+        "genre": "Lo-fi",
+        "duration": 23.4
+      },
+      {
+        "id": "gio-bien",
+        "title": "Gió biển",
+        "genre": "Bossa nova",
+        "duration": 23.6
+      },
+      {
+        "id": "pho-dem",
+        "title": "Phố đêm",
+        "genre": "Synthwave",
+        "duration": 21.6
+      },
+      {
+        "id": "mien-yen-tinh",
+        "title": "Miền yên tĩnh",
+        "genre": "Piano",
+        "duration": 23.5
+      },
+      {
+        "id": "nang-san-thuong",
+        "title": "Nắng sân thượng",
+        "genre": "Funk",
+        "duration": 22.9
+      }
+    ],
+    "playing": false,
+    "position": 0
+  },
+  "PH05": [
+    400,
+    400
+  ],
+  "VH06": [
+    200,
+    200,
+    200,
+    200
+  ],
+  "PH08": [
+    400,
+    [
+      {
+        "id": 3,
+        "source": "YouTube",
+        "viewer": "An",
+        "songId": "mua-dau-mua",
+        "status": "waiting",
+        "createdAt": 1798514141300,
+        "endedAt": null
+      }
+    ]
+  ]
+}

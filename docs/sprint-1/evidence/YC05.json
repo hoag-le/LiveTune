@@ -1,0 +1,18 @@
+[
+  [
+    "hello",
+    400,
+    {
+      "error": "Nhập !p và tên bài, ví dụ !p Mưa đầu mùa."
+    },
+    0
+  ],
+  [
+    "!p",
+    400,
+    {
+      "error": "Nhập !p và tên bài, ví dụ !p Mưa đầu mùa."
+    },
+    0
+  ]
+]
